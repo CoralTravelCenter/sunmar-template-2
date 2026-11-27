@@ -1,0 +1,107 @@
+<style>
+	.card {
+		grid-gap: 24px;
+		grid-template-columns: repeat(3, 1fr);
+		display: grid;
+	}
+
+	@media screen and (max-width: 1024px) {
+		.card {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media screen and (max-width: 515px) {
+		.card {
+			grid-template-columns: auto;
+		}
+	}
+
+	.card__item {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.card__info {
+		background-color: #f5f5f8;
+		border-radius: 0 0 20px 20px;
+		padding: 16px 24px;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.card__info .text {
+		flex: 1;
+	}
+
+	.card__img {
+		object-fit: cover;
+		object-position: center;
+		border-radius: 20px 20px 0 0;
+		width: 100%;
+		height: 168px;
+		display: block;
+	}
+
+	@media screen and (max-width: 1024px) {
+		.card__img {
+			min-height: 240px;
+		}
+	}
+</style>
+<section class="sunmar">
+	<article>
+		<div class="wrapper">
+			<h2 class="title-2 mb-16 text-center">Активные развлечения</h2>
+			<div class="card">
+				<div class="card__item">
+					<img
+						class="card__img"
+						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						alt=""
+					/>
+					<div class="card__info">
+						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<p class="text">
+							Настоящий магнит для туристов. Здесь есть все: отели
+							«все включено», ночные развлечения
+						</p>
+						<a href="" class="sunmar-button mt-16"> Цены </a>
+					</div>
+				</div>
+				<div class="card__item">
+					<img
+						class="card__img"
+						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						alt=""
+					/>
+					<div class="card__info">
+						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<p class="text">
+							Настоящий магнит для туристов. Здесь есть все: отели
+							«все включено», ночные развлечения
+						</p>
+						<a href="" class="sunmar-button mt-16"> Цены </a>
+					</div>
+				</div>
+				<div class="card__item">
+					<img
+						class="card__img"
+						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						alt=""
+					/>
+					<div class="card__info">
+						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<p class="text">
+							Настоящий магнит для туристов. Здесь есть все: отели
+							«все включено», ночные развлечения
+						</p>
+						<a href="" class="sunmar-button mt-16"> Цены </a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</article>
+</section>
