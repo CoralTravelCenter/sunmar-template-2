@@ -1,0 +1,120 @@
+<style>
+	:where(.sunmar) .hotels {
+		grid-gap: 24px;
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-rows: auto;
+		margin-top: 32px;
+		display: grid;
+	}
+
+	@media screen and (max-width: 1024px) {
+		:where(.sunmar) .hotels {
+			grid-template-columns: auto;
+		}
+	}
+
+	:where(.sunmar) .hotels__block {
+		background-color: var(--sunmar-card-bg);
+		border-radius: 16px;
+		min-height: 174px;
+		display: flex;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .hotels__block {
+			flex-direction: column;
+		}
+	}
+
+	:where(.sunmar) .hotels__info {
+		flex-direction: column;
+		padding: 16px 24px;
+		display: flex;
+	}
+
+	:where(.sunmar) .hotels__img {
+		position: relative;
+		border-radius: 16px;
+		width: 100%;
+		max-width: 174px;
+		display: flex;
+	}
+
+	:where(.sunmar) .hotels__photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+		object-fit: cover;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .hotels__img {
+			max-width: unset;
+			min-height: 170px;
+		}
+	}
+</style>
+<section class="sunmar">
+		<div>
+			<h2 class="title-1 mb-16">Отели</h2>
+			<p class="text">
+				Анапа – одно из популярных летних направлений для российских туристов. Из-за того, что отдых там временно невозможен, многие задаются вопросом: куда теперь отправляться на море? В России можно найти отдых на любой вкус, в том числе и пляжный. Приморские курорты привлекают туристов со всей страны и даже из зарубежья. Каждый из них имеет яркую индивидуальность, и сейчас мы расскажем, куда можно отправиться в отпуск вместо Анапы.
+			</p>
+			<div class="hotels">
+				<div class="hotels__block hotels__block--1">
+					<div class="hotels__info">
+						<h3 class="hotels__title title-5 mb-8">Премиум отели 5★</h3>
+						<p class="text">
+							Первая береговая линия, широкий песчаный пляж и
+							персонал, который предугадывает ваши желания.
+							Подходят для требовательных туристов.
+						</p>
+					</div>
+					<div class="hotels__img">
+						<img class="hotels__photo" src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp" alt="" />
+					</div>
+				</div>
+				<div class="hotels__block hotels__block--2">
+					<div class="hotels__info">
+						<h3 class="hotels__title title-5 mb-8">Премиум отели 5★</h3>
+						<p class="text">
+							Первая береговая линия, широкий песчаный пляж и
+							персонал, который предугадывает ваши желания.
+							Подходят для требовательных туристов.
+						</p>
+					</div>
+					<div class="hotels__img">
+						<img class="hotels__photo" src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp" alt="" />
+					</div>
+				</div>
+				<div class="hotels__block hotels__block--3">
+					<div class="hotels__info">
+						<h3 class="hotels__title title-5 mb-8">Премиум отели 5★</h3>
+						<p class="text">
+							Первая береговая линия, широкий песчаный пляж и
+							персонал, который предугадывает ваши желания.
+							Подходят для требовательных туристов.
+						</p>
+					</div>
+					<div class="hotels__img">
+						<img class="hotels__photo" src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp" alt="" />
+					</div>
+				</div>
+				<div class="hotels__block hotels__block--4">
+					<div class="hotels__info">
+						<h3 class="hotels__title title-5 mb-8">Премиум отели 5★</h3>
+						<p class="text">
+							Первая береговая линия, широкий песчаный пляж и
+							персонал, который предугадывает ваши желания.
+							Подходят для требовательных туристов.
+						</p>
+					</div>
+					<div class="hotels__img">
+						<img class="hotels__photo" src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp" alt="" />
+					</div>
+				</div>
+			</div>
+		</div>
+</section>

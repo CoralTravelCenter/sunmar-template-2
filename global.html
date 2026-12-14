@@ -1,693 +1,815 @@
 <style>
-	/* SUNMAR — BRAND TYPOGRAPHY */
+    :where(.sunmar) .tabs__pane {
+        display: none;
+    }
 
-	.sunmar {
-		overflow-wrap: break-word;
-	}
+    :where(.sunmar) .tabs__pane--active {
+        display: block;
+    }
 
-	:where(.sunmar, .sunmar *) {
-		box-sizing: border-box;
-		-webkit-font-smoothing: antialiased;
-		margin: 0;
-		padding: 0;
-	}
+    :where(.sunmar) .tabs__tab {
+        flex: 1 0 100px;
+        font-weight: 600;
+    }
 
-	.sunmar .banner__title {
-		color: #fff;
-		margin-bottom: 24px;
-		font-size: 56px;
-		font-weight: 600;
-		line-height: 60px;
-	}
+    .sunmar {
+        --sunmar-card-bg: #f5f5f8;
+        overflow-wrap: break-word;
+    }
 
-	@media screen and (max-width: 1280px) {
-		.sunmar .banner__title {
-			font-size: 40px;
-			line-height: 48px;
-		}
-	}
+    :where(.sunmar) .tabs__nav {
+        background-color: #f5f5f8;
+        border-radius: 40px;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        margin-bottom: 32px;
+        padding: 8px;
+        display: flex;
+    }
 
-	@media screen and (max-width: 768px) {
-		.sunmar .banner__title {
-			font-size: 32px;
-			line-height: 40px;
-		}
-	}
+    @media screen and (max-width: 768px) {
+        :where(.sunmar) .tabs__nav {
+            background-color: transparent;
+            border-radius: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 8px;
+        }
 
-	.sunmar .banner__subtitle {
-		color: #fff;
-		font-size: 16px;
-		line-height: 20px;
-	}
+        :where(.sunmar) .tabs__tab {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            scroll-snap-align: start;
+        }
 
-	.sunmar .title-2 {
-		font-size: 40px;
-		font-weight: 600;
-		line-height: 44px;
-	}
+        button.sunmar-button.tabs__tab:not(.tabs__tab--active) {
+            border: 1px solid #fff;
+        }
 
-	@media screen and (max-width: 768px) {
-		.sunmar .title-2 {
-			font-size: 32px;
-			line-height: 36px;
-		}
-	}
+        button.sunmar-button.tabs__tab:not(.tabs__tab--active),
+        button.sunmar-button.tabs__tab:not(.tabs__tab--active):hover {
+            background: #fff;
+        }
+    }
 
-	.sunmar .title-4 {
-		font-size: 28px;
-		line-height: 32px;
-	}
+    :where(.sunmar) .mb-24 {
+        margin-bottom: 24px;
+    }
 
-	.sunmar .title-5 {
-		font-size: 24px;
-		line-height: 28px;
-	}
+    :where(.sunmar) .mb-16 {
+        margin-bottom: 16px;
+    }
 
-	/* SUNMAR — BRAND BUTTONS */
+    :where(.sunmar) .mb-8 {
+        margin-bottom: 8px;
+    }
 
-	:is(a, button).sunmar-button,
-	.sunmar .banner__button {
-		color: #fff;
-		background: linear-gradient(245deg, #d8242a 15.84%, #e7317d 84.16%);
-		border: 1px solid transparent;
-		border-radius: 48px;
-		cursor: pointer;
-		justify-content: center;
-		align-items: center;
-		width: fit-content;
-		height: 48px;
-		padding-inline: 32px;
-		font-family: inherit;
-		font-size: 16px;
-		line-height: 20px;
-		text-align: center;
-		text-decoration: none;
-		display: flex;
-	}
+    :where(.sunmar) .mb-4 {
+        margin-bottom: 4px;
+    }
 
-	:is(a, button).sunmar-button:hover,
-	.sunmar .banner__button:hover {
-		color: #fff;
-		background: linear-gradient(90deg, #d8242a 15.84%, #e7317d 84.16%);
-	}
+    :where(.sunmar) .mt-24 {
+        margin-top: 24px;
+    }
 
-	.sunmar .banner__button {
-		margin-top: 24px;
-	}
+    :where(.sunmar) .mt-16 {
+        margin-top: 16px;
+    }
 
-	:is(a, button).sunmar-button--white {
-		color: inherit;
-		background: #fff;
-		border: 1px solid #d8242a;
-	}
+    :where(.sunmar) .mt-8 {
+        margin-top: 8px;
+    }
 
-	:is(a, button).sunmar-button--white:hover {
-		color: #fff;
-		background: linear-gradient(90deg, #d8242a 15.84%, #e7317d 84.16%);
-		border-color: transparent;
-	}
+    :where(.sunmar, .sunmar *) {
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+        padding: 0;
+    }
 
-	/* SUNMAR — SLIDER PAGINATION */
+    .sunmar ul,
+    .sunmar ol {
+        padding-left: 32px;
+    }
 
-	.sunmar
-		.slider__pagination.swiper-pagination.swiper-pagination-horizontal:not(
-			.swiper-pagination-lock
-		) {
-		position: static;
-		display: flex;
-		justify-content: center;
-		margin-top: 16px;
-	}
+    .sunmar ul {
+        list-style: disc outside;
+    }
 
-	.sunmar .slider__pagination.swiper-pagination .swiper-pagination-bullet {
-		opacity: 1;
-		background-color: #afafaf;
-		width: 10px;
-		height: 10px;
-	}
+    .sunmar ol {
+        list-style: decimal outside;
+    }
 
-	.sunmar
-		.slider__pagination.swiper-pagination
-		.swiper-pagination-bullet.swiper-pagination-bullet-active {
-		background-color: #0e2855;
-	}
+    .sunmar .banner + .text {
+        margin-top: 14px;
+    }
 
-	/* SUNMAR — SECTIONS */
-	section.sunmar {
-		padding-block: 40px;
-	}
+    .sunmar .banner__title {
+        color: #fff;
+        margin-bottom: 24px;
+        font-size: 56px;
+        font-weight: 600;
+        line-height: 60px;
+    }
 
-	section.sunmar > article {
-		max-width: 1528px;
-		margin-inline: auto;
-	}
+    @media screen and (max-width: 1280px) {
+        .sunmar .banner__title {
+            font-size: 40px;
+            line-height: 48px;
+        }
+    }
 
-	section.sunmar > article .wrapper {
-		position: relative;
-		padding-inline: 80px;
-	}
+    @media screen and (max-width: 768px) {
+        .sunmar .banner__title {
+            font-size: 32px;
+            line-height: 40px;
+        }
+    }
 
-	@media screen and (max-width: 992px) {
-		section.sunmar {
-			padding-inline: 16px;
-		}
+    .sunmar .banner__subtitle {
+        color: #fff;
+        font-size: 16px;
+        line-height: 20px;
+    }
 
-		section.sunmar > article .wrapper {
-			padding-inline: 0;
-		}
-	}
+    .sunmar .title-1 {
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 48px;
+    }
 
-	@media screen and (max-width: 768px) {
-		section.sunmar {
-			padding-block: 30px;
-		}
-	}
+    .sunmar .title-2 {
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 40px;
+    }
 
-	section.sunmar.full-width > article {
-		max-width: 100%;
-	}
+    .sunmar .title-3 {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 36px;
+    }
 
-	section.sunmar.full-width {
-		padding-inline: 0;
-	}
+    .sunmar .title-4 {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 32px;
+    }
 
-	section.sunmar.full-width > article .wrapper {
-		padding-inline: 0;
-	}
+    .sunmar .title-5 {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+    }
 
-	@media screen and (max-width: 428px) {
-		section.sunmar.full-width-428 {
-			padding-inline: 0;
-		}
+    @media screen and (max-width: 768px) {
+        .sunmar .title-1 {
+            font-size: 32px;
+            line-height: 40px;
+        }
 
-		section.sunmar.full-width-428 > article .wrapper {
-			padding-inline: 0;
-		}
+        .sunmar .title-2 {
+            font-size: 28px;
+            line-height: 36px;
+        }
 
-		section.sunmar:has(.banner) > article .wrapper {
-			padding-inline: 0;
-		}
-	}
+        .sunmar .title-3 {
+            font-size: 24px;
+            line-height: 32px;
+        }
 
-	section.sunmar:has(.banner.banner--text) {
-		padding-bottom: 40px;
-	}
+        .sunmar .title-4 {
+            font-size: 20px;
+            line-height: 28px;
+        }
 
-	/* SUNMAR — LOCAL UTILITIES */
+        .sunmar .title-5 {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
 
-	.sunmar .flex-center {
-		display: flex;
-		justify-content: center;
-	}
+    .sunmar .label {
+        color: rgba(0, 0, 0, 0.65);
+        font-size: 12px;
+        line-height: 20px;
+    }
 
-	.sunmar .font-bold {
-		font-weight: 600;
-	}
+    :where(.sunmar) .text {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    :is(a, button).sunmar-button,
+    .sunmar .banner__button {
+        color: #fff;
+        background: linear-gradient(245deg, #d8242a 15.84%, #e7317d 84.16%);
+        border: 1px solid transparent;
+        border-radius: 48px;
+        cursor: pointer;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        height: 48px;
+        padding-inline: 32px;
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 20px;
+        text-align: center;
+        text-decoration: none;
+        display: flex;
+    }
+
+    :is(a, button).sunmar-button:hover,
+    .sunmar .banner__button:hover {
+        color: #fff;
+        background: linear-gradient(90deg, #d8242a 15.84%, #e7317d 84.16%);
+    }
+
+    .sunmar .banner__button {
+        margin-top: 24px;
+    }
+
+    :is(a, button).sunmar-button--white {
+        color: inherit;
+        background: #fff;
+        border: 1px solid #d8242a;
+    }
+
+    :is(a, button).sunmar-button--white:hover {
+        color: #fff;
+        background: linear-gradient(90deg, #d8242a 15.84%, #e7317d 84.16%);
+        border-color: transparent;
+    }
+
+    .sunmar-button.tabs__tab--active,
+    .sunmar-button.tabs__tab--active:hover,
+    .sunmar-button.anchor-nav__link[aria-current="location"] {
+        color: #fff;
+        background: #061a3e;
+        border-color: #061a3e;
+    }
+
+    button.sunmar-button.tabs__tab:not(.tabs__tab--active):hover,
+    a.sunmar-button.anchor-nav__link:not([aria-current="location"]):hover {
+        color: #061a3e;
+        background: #f5f5f8;
+        border-color: #061a3e;
+    }
+
+    :is(a, button).sunmar-button--white-filled {
+        color: #000;
+        background: #fff;
+        border: 1px solid #fff;
+    }
+
+    :is(a, button).sunmar-button--white-filled:hover {
+        color: #d8242a;
+        background: #fff;
+        border-color: #d8242a;
+    }
+
+    :is(a, button).sunmar-button--compact {
+        height: 40px;
+        padding-inline: 12px;
+    }
+
+    :is(a, button).sunmar-button--neutral {
+        color: inherit;
+        background: transparent;
+    }
+
+    :where(.sunmar) .bg-white {
+        background-color: #fff;
+    }
+
+    :where(.sunmar) .bg-grey {
+        background-color: #f5f5f8;
+    }
+
+    .sunmar
+        .slider__pagination.swiper-pagination.swiper-pagination-horizontal:not(
+            .swiper-pagination-lock
+        ) {
+        position: static;
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .sunmar .slider__pagination.swiper-pagination .swiper-pagination-bullet {
+        opacity: 1;
+        background-color: #afafaf;
+        width: 10px;
+        height: 10px;
+    }
+
+    .sunmar
+        .slider__pagination.swiper-pagination
+        .swiper-pagination-bullet.swiper-pagination-bullet-active {
+        background-color: #0e2855;
+    }
+
+    .ant-col:has(section.sunmar) > div {
+        padding: 0;
+    }
+
+    section.sunmar {
+        padding-block: 40px;
+    }
+
+    @media screen and (max-width: 992px) {
+        section.sunmar {
+            padding-inline: 16px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        section.sunmar {
+            padding-block: 30px;
+        }
+    }
+
+    section.sunmar:has(.banner) {
+        padding-bottom: 0;
+    }
+
+    section.sunmar:has(.banner.banner--text) {
+        padding-bottom: 40px;
+    }
+
+    :where(.sunmar) .d-hidden {
+        display: none;
+    }
+
+    @media screen and (max-width: 768px) {
+        :where(.sunmar) .d-hidden {
+            display: block;
+        }
+    }
+
+    :where(.sunmar) .m-hidden {
+        display: block;
+    }
+
+    @media screen and (max-width: 768px) {
+        :where(.sunmar) .m-hidden {
+            display: none;
+        }
+    }
+
+    .sunmar .flex-center {
+        display: flex;
+        justify-content: center;
+    }
+
+    .sunmar .font-bold {
+        font-weight: 600;
+    }
+
+    :where(.sunmar) .text-center {
+        text-align: center;
+    }
+
+    :where(.sunmar) .text + .text {
+        margin-top: 8px;
+    }
+
+    :where(.sunmar) .slider__frame {
+        position: relative;
+    }
+
+    :where(.sunmar) .slider__frame > .slider__prev {
+        left: max(-74px, calc((100% - 100vw) / 2 + 16px));
+    }
+
+    :where(.sunmar) .slider__frame > .slider__next {
+        right: max(-74px, calc((100% - 100vw) / 2 + 16px));
+    }
+
+    :where(.sunmar) .slider__frame > .slider__prev,
+    :where(.sunmar) .slider__frame > .slider__next {
+        z-index: 1;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-color: #fff;
+        border: 0;
+        border-radius: 8px;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    @media screen and (width < 1280px) {
+        :where(.sunmar) .slider__frame > .slider__prev,
+        :where(.sunmar) .slider__frame > .slider__next {
+            display: none;
+        }
+    }
+
+    :where(.sunmar) .slider__frame:not(:has(.swiper-initialized)) > :is(.slider__prev, .slider__next),
+    :where(.sunmar) .slider__frame > .swiper-button-lock {
+        display: none;
+    }
+
+    :where(.sunmar) .slider__frame .swiper:not(.swiper-initialized) > .swiper-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 24px;
+    }
+
+    :where(.sunmar) .slider__frame .swiper:not(.swiper-initialized) > .slider__pagination {
+        display: none;
+    }
+
+    .sunmar-toggle {
+        background-color: var(--sunmar-card-bg);
+        border-radius: 20px;
+        flex-direction: column;
+        height: max-content;
+        display: flex;
+    }
+
+    .sunmar-toggle + .sunmar-toggle {
+        margin-top: 16px;
+    }
+
+    .sunmar-toggle__header {
+        cursor: pointer;
+        justify-content: space-between;
+        align-items: center;
+        padding: 32px;
+        display: flex;
+    }
+
+    .sunmar-toggle__header::-webkit-details-marker {
+        display: none;
+    }
+
+    .sunmar-toggle__header > :is(h2, h3, span) {
+        color: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+    }
+
+    .sunmar-toggle__header svg {
+        flex-shrink: 0;
+        margin-left: 8px;
+    }
+
+    .sunmar-toggle__body {
+        margin-inline: 32px;
+        margin-bottom: 32px;
+        overflow: hidden;
+    }
+
+    .sunmar-toggle__body li + li {
+        margin-top: 8px;
+    }
+
+    .sunmar-toggle[open] > .sunmar-toggle__header svg {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .sunmar-toggle__header svg {
+            transition: transform 0.3s;
+        }
+
+        @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+            .sunmar-toggle::details-content {
+                interpolate-size: allow-keywords;
+                block-size: 0;
+                contain: layout;
+                overflow: clip;
+                transition: block-size 0.3s, content-visibility 0.3s allow-discrete;
+            }
+
+            .sunmar-toggle[open]::details-content {
+                block-size: auto;
+            }
+        }
+    }
 </style>
 
 <script>
-	(() => {
-		if (window.initSunmarSliders) return;
+(() => {
+	if (window.initSunmarSliders) return;
 
-		let pendingHostReady;
+	let pendingHostReady;
 
-		window.sunmarHostReactAppReady = function sunmarHostReactAppReady(
-			selector = "#__next > div",
-			timeout = 500,
-		) {
-			const useSharedWait =
-				selector === "#__next > div" && timeout === 500;
+	window.sunmarHostReactAppReady = function sunmarHostReactAppReady(
+		selector = "#__next > div",
+		timeout = 500,
+	) {
+		const useSharedWait = selector === "#__next > div" && timeout === 500;
+		if (useSharedWait && pendingHostReady) return pendingHostReady;
 
-			if (useSharedWait && pendingHostReady) {
-				return pendingHostReady;
-			}
-
-			const ready = new Promise((resolve) => {
-				const waiter = () => {
-					const host = document.querySelector(selector);
-
-					if (host?.getBoundingClientRect().height) {
-						resolve();
-					} else {
-						setTimeout(waiter, timeout);
-					}
-				};
-
-				waiter();
-			});
-
-			if (useSharedWait) {
-				pendingHostReady = ready.finally(() => {
-					pendingHostReady = undefined;
-				});
-
-				return pendingHostReady;
-			}
-
-			return ready;
-		};
-
-		/*
-		 * SUNMAR — SWIPER LOADER
-		 */
-
-		const loadSunmarSwiper = (() => {
-			// Заменить на фактический CDN Sunmar.
-			const cdn = "https://b2ccdn.sunmar.ru/content/userscripts/";
-
-			let stylesheetReady;
-			let scriptReady;
-
-			function loadAsset(element, url) {
-				return new Promise((resolve, reject) => {
-					element.onload = resolve;
-
-					element.onerror = () => {
-						element.remove();
-						reject(new Error(`Не удалось загрузить ${url}`));
-					};
-
-					document.head.append(element);
-				});
-			}
-
-			return () => {
-				if (!stylesheetReady) {
-					const link = document.createElement("link");
-
-					link.rel = "stylesheet";
-					link.href = cdn + "swiper-bundlemin.css";
-
-					stylesheetReady = loadAsset(link, link.href).catch(
-						(error) => {
-							stylesheetReady = undefined;
-							throw error;
-						},
-					);
+		const ready = new Promise((resolve) => {
+			const waiter = () => {
+				const host = document.querySelector(selector);
+				if (host?.getBoundingClientRect().height) {
+					resolve();
+				} else {
+					setTimeout(waiter, timeout);
 				}
-
-				if (!scriptReady) {
-					const script = document.createElement("script");
-
-					script.src = cdn + "swiper-bundlemin.js";
-
-					scriptReady = loadAsset(script, script.src).catch(
-						(error) => {
-							scriptReady = undefined;
-							throw error;
-						},
-					);
-				}
-
-				return Promise.all([stylesheetReady, scriptReady]);
 			};
-		})();
+			waiter();
+		});
+		if (useSharedWait) {
+			pendingHostReady = ready.finally(() => { pendingHostReady = undefined; });
+			return pendingHostReady;
+		}
+		return ready;
+	};
 
-		/*
-		 * SUNMAR — SLIDER INITIALIZATION
-		 */
+	const loadSunmarSwiper = (() => {
+		const cdn = "https://b2ccdn.sunmar.ru/content/userscripts/";
+		let stylesheetReady;
+		let scriptReady;
 
-		window.initSunmarSliders = async function initSunmarSliders(
-			selector,
-			options,
-		) {
-			const sliders = Array.from(
-				document.querySelectorAll(selector),
-			).filter((slider) => !slider.swiper || slider.swiper.destroyed);
+		function loadAsset(element, url) {
+			return new Promise((resolve, reject) => {
+				element.onload = resolve;
+				element.onerror = () => {
+					element.remove();
+					reject(new Error(`Не удалось загрузить ${url}`));
+				};
+				document.head.append(element);
+			});
+		}
 
-			if (!sliders.length) return;
+		return () => {
+			if (!stylesheetReady) {
+				const link = document.createElement("link");
+				link.rel = "stylesheet";
+				link.href = cdn + "swiper-bundlemin.css";
+				stylesheetReady = loadAsset(link, link.href).catch((error) => {
+					stylesheetReady = undefined;
+					throw error;
+				});
+			}
 
-			try {
-				await loadSunmarSwiper();
-			} catch (error) {
-				console.error("[Sunmar]", error);
-				// Без Swiper карточки остаются доступны в виде сетки.
+			if (!scriptReady) {
+				const script = document.createElement("script");
+				script.src = cdn + "swiper-bundlemin.js";
+				scriptReady = loadAsset(script, script.src).catch((error) => {
+					scriptReady = undefined;
+					throw error;
+				});
+			}
+
+			return Promise.all([stylesheetReady, scriptReady]);
+		};
+	})();
+
+	window.initSunmarSliders = async function initSunmarSliders(selector, options) {
+		const sliders = Array.from(document.querySelectorAll(selector)).filter(
+			(slider) => !slider.swiper || slider.swiper.destroyed,
+		);
+		if (!sliders.length) return;
+
+		try {
+			await loadSunmarSwiper();
+		} catch {
+			// The uninitialized slider remains readable as a grid.
+			return;
+		}
+
+		if (typeof window.Swiper !== "function") return;
+
+		for (const slider of sliders) {
+			if (!slider.isConnected || (slider.swiper && !slider.swiper.destroyed)) continue;
+
+			const frame = slider.closest(".slider__frame");
+			if (!frame) continue;
+			new window.Swiper(slider, {
+				a11y: {
+					prevSlideMessage: "Предыдущий слайд",
+					nextSlideMessage: "Следующий слайд",
+					paginationBulletMessage: "Перейти к слайду {{index}}",
+				},
+				...options,
+				pagination: {
+					el: slider.querySelector(".slider__pagination"),
+					clickable: true,
+				},
+				navigation: {
+					nextEl: frame.querySelector(":scope > .slider__next"),
+					prevEl: frame.querySelector(":scope > .slider__prev"),
+				},
+			});
+		}
+	};
+
+	(() => {
+		const tabSelector = ":scope > .tabs__nav > .tabs__tab";
+		const paneSelector = ":scope > .tabs__content > .tabs__pane";
+
+		function activateTab(tabsBlock, tab) {
+			tabsBlock.querySelectorAll(tabSelector).forEach((item) => {
+				const isActive = item === tab;
+				item.classList.toggle("tabs__tab--active", isActive);
+				item.classList.toggle("sunmar-button--neutral", !isActive);
+				item.setAttribute("aria-pressed", isActive);
+			});
+			tabsBlock.querySelectorAll(paneSelector).forEach((pane) =>
+				pane.classList.toggle("tabs__pane--active", pane.dataset.tab === tab.dataset.tab),
+			);
+		}
+
+		document.addEventListener("click", (event) => {
+			if (!(event.target instanceof Element)) return;
+
+			const tab = event.target.closest(".sunmar .tabs__tab");
+			const tabsBlock = tab?.closest("[data-tabs]");
+			if (!tabsBlock) return;
+
+			if (tab.disabled || tab.parentElement !== tabsBlock.querySelector(":scope > .tabs__nav")) return;
+			if (!tab.dataset.tab || !Array.from(tabsBlock.querySelectorAll(paneSelector)).some(
+				(pane) => pane.dataset.tab === tab.dataset.tab,
+			)) return;
+
+			activateTab(tabsBlock, tab);
+
+			const source = tabsBlock.dataset.tabsSource;
+			if (!source) return;
+
+			document.querySelectorAll(".sunmar [data-tabs][data-tabs-target]").forEach((target) => {
+				if (target === tabsBlock || target.dataset.tabsTarget !== source) return;
+
+				const paneKeys = new Set(Array.from(target.querySelectorAll(paneSelector), (pane) => pane.dataset.tab));
+				const buttons = Array.from(target.querySelectorAll(tabSelector));
+				const findTab = (key) => key && paneKeys.has(key) &&
+					buttons.find((button) => button.dataset.tab === key && !button.disabled);
+				const targetTab = findTab(tab.dataset.tab) || findTab(target.dataset.tabsFallback);
+
+				if (targetTab) activateTab(target, targetTab);
+			});
+		});
+	})();
+
+	(() => {
+		const NBSP = "\u00A0";
+		const MAX_LEN = 3;
+
+		const W = "[\\p{L}\\p{N}]";
+		const SYMBOLS = "[₽$€£¥%‰°]";
+
+		const rules = [
+			[
+				new RegExp(`(?<!${W})(${W}{1,${MAX_LEN}})\\s+(?=\\S)`, "gu"),
+				`$1${NBSP}`,
+			],
+			[new RegExp(`(\\d)\\s+(${SYMBOLS})`, "gu"), `$1${NBSP}$2`],
+			[
+				new RegExp(`(\\d)\\s+(\\p{L}{1,${MAX_LEN}})(?!\\p{L})`, "gu"),
+				`$1${NBSP}$2`,
+			],
+			[
+				new RegExp(
+					`\\s+(${W}{1,${MAX_LEN}}|${SYMBOLS})(?=[.!?…]+(?:\\s|$)|$)`,
+					"gu",
+				),
+				`${NBSP}$1`,
+			],
+		];
+
+		const skippedElements = "script, style, textarea, input, code, pre, noscript, svg";
+
+		const fix = (text) =>
+			rules.reduce((t, [re, rep]) => t.replace(re, rep), text);
+
+		const sectionSelector = "section.sunmar";
+		const ownWrites = new WeakMap();
+
+		function fixTextNode(n) {
+			const text = n.nodeValue;
+			if (!text.trim()) return;
+
+			const p = n.parentElement;
+			if (!p || p.closest(skippedElements) || p.isContentEditable)
+				return;
+			const fixed = fix(text);
+			if (fixed !== text) {
+				ownWrites.set(n, fixed);
+				n.nodeValue = fixed;
+			}
+		}
+
+		function processTree(root) {
+			if (root.nodeType === Node.TEXT_NODE) {
+				fixTextNode(root);
 				return;
 			}
 
-			if (typeof window.Swiper !== "function") return;
+			const walker = document.createTreeWalker(
+				root,
+				NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+			);
+			const shadowHosts = [];
+			let node = walker.currentNode;
 
-			for (const slider of sliders) {
-				if (
-					!slider.isConnected ||
-					(slider.swiper && !slider.swiper.destroyed)
-				) {
-					continue;
-				}
+			do {
+				if (node.nodeType === Node.TEXT_NODE) fixTextNode(node);
+				else if (node.shadowRoot) shadowHosts.push(node.shadowRoot);
+			} while ((node = walker.nextNode()));
 
-				const frame = slider.closest(".slider__frame");
-
-				if (!frame) continue;
-
-				new window.Swiper(slider, {
-					a11y: {
-						prevSlideMessage: "Предыдущий слайд",
-						nextSlideMessage: "Следующий слайд",
-						paginationBulletMessage: "Перейти к слайду {{index}}",
-					},
-					...options,
-					pagination: {
-						el: slider.querySelector(".slider__pagination"),
-						clickable: true,
-					},
-					navigation: {
-						nextEl: frame.querySelector(":scope > .slider__next"),
-						prevEl: frame.querySelector(":scope > .slider__prev"),
-					},
-				});
+			for (const sr of shadowHosts) {
+				processTree(sr);
+				observe(sr);
 			}
-		};
+		}
 
-		/*
-		 * SUNMAR — TABS
-		 */
+		// Очередь: собираем изменения и обрабатываем раз в кадр
+		const queue = new Set();
+		let scheduled = false;
 
-		(() => {
-			const tabSelector = ":scope > .tabs__nav > .tabs__tab";
-
-			const paneSelector = ":scope > .tabs__content > .tabs__pane";
-
-			function activateTab(tabsBlock, tab) {
-				tabsBlock.querySelectorAll(tabSelector).forEach((item) => {
-					const isActive = item === tab;
-
-					item.classList.toggle("tabs__tab--active", isActive);
-
-					item.classList.toggle("sunmar-button--neutral", !isActive);
-
-					item.setAttribute("aria-pressed", String(isActive));
-				});
-
-				tabsBlock.querySelectorAll(paneSelector).forEach((pane) => {
-					pane.classList.toggle(
-						"tabs__pane--active",
-						pane.dataset.tab === tab.dataset.tab,
-					);
-				});
-			}
-
-			document.addEventListener("click", (event) => {
-				if (!(event.target instanceof Element)) {
-					return;
-				}
-
-				const tab = event.target.closest(".sunmar .tabs__tab");
-
-				const tabsBlock = tab?.closest("[data-tabs]");
-
-				if (!tabsBlock) return;
-
-				if (
-					tab.disabled ||
-					tab.parentElement !==
-						tabsBlock.querySelector(":scope > .tabs__nav")
-				) {
-					return;
-				}
-
-				if (
-					!tab.dataset.tab ||
-					!Array.from(tabsBlock.querySelectorAll(paneSelector)).some(
-						(pane) => pane.dataset.tab === tab.dataset.tab,
-					)
-				) {
-					return;
-				}
-
-				activateTab(tabsBlock, tab);
-
-				const source = tabsBlock.dataset.tabsSource;
-
-				if (!source) return;
-
-				document
-					.querySelectorAll(".sunmar [data-tabs][data-tabs-target]")
-					.forEach((target) => {
-						if (
-							target === tabsBlock ||
-							target.dataset.tabsTarget !== source
-						) {
-							return;
-						}
-
-						const paneKeys = new Set(
-							Array.from(
-								target.querySelectorAll(paneSelector),
-								(pane) => pane.dataset.tab,
-							),
-						);
-
-						const buttons = Array.from(
-							target.querySelectorAll(tabSelector),
-						);
-
-						const findTab = (key) =>
-							key &&
-							paneKeys.has(key) &&
-							buttons.find(
-								(button) =>
-									button.dataset.tab === key &&
-									!button.disabled,
-							);
-
-						const targetTab =
-							findTab(tab.dataset.tab) ||
-							findTab(target.dataset.tabsFallback);
-
-						if (targetTab) {
-							activateTab(target, targetTab);
-						}
-					});
+		function schedule(target) {
+			queue.add(target);
+			if (scheduled) return;
+			scheduled = true;
+			requestAnimationFrame(() => {
+				scheduled = false;
+				const items = [...queue];
+				queue.clear();
+				items.forEach((t) => t.isConnected && processTree(t));
 			});
-		})();
+		}
 
-		/*
-		 * SUNMAR — TYPOGRAPHY
-		 */
-
-		(() => {
-			const NBSP = "\u00A0";
-			const MAX_LEN = 3;
-
-			const W = "[\\p{L}\\p{N}]";
-			const SYMBOLS = "[₽$€£¥%‰°]";
-
-			const rules = [
-				[
-					new RegExp(
-						`(?<!${W})(${W}{1,${MAX_LEN}})\\s+(?=\\S)`,
-						"gu",
-					),
-					`$1${NBSP}`,
-				],
-				[new RegExp(`(\\d)\\s+(${SYMBOLS})`, "gu"), `$1${NBSP}$2`],
-				[
-					new RegExp(
-						`(\\d)\\s+(\\p{L}{1,${MAX_LEN}})(?!\\p{L})`,
-						"gu",
-					),
-					`$1${NBSP}$2`,
-				],
-				[
-					new RegExp(
-						`\\s+(${W}{1,${MAX_LEN}}|${SYMBOLS})(?=[.!?…]+(?:\\s|$)|$)`,
-						"gu",
-					),
-					`${NBSP}$1`,
-				],
-			];
-
-			const skippedElements =
-				"script, style, textarea, input, code, pre, noscript, svg";
-
-			const sectionSelector = "section.sunmar";
-			const ownWrites = new WeakMap();
-
-			const fix = (text) =>
-				rules.reduce(
-					(result, [regex, replacement]) =>
-						result.replace(regex, replacement),
-					text,
-				);
-
-			function fixTextNode(node) {
-				const text = node.nodeValue;
-
-				if (!text.trim()) return;
-
-				const parent = node.parentElement;
-
-				if (
-					!parent ||
-					parent.closest(skippedElements) ||
-					parent.isContentEditable
-				) {
-					return;
-				}
-
-				const fixed = fix(text);
-
-				if (fixed !== text) {
-					ownWrites.set(node, fixed);
-					node.nodeValue = fixed;
-				}
-			}
-
-			function processTree(root) {
-				if (root.nodeType === Node.TEXT_NODE) {
-					fixTextNode(root);
-					return;
-				}
-
-				const walker = document.createTreeWalker(
-					root,
-					NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
-				);
-
-				const shadowHosts = [];
-
-				let node = walker.currentNode;
-
-				do {
-					if (node.nodeType === Node.TEXT_NODE) {
-						fixTextNode(node);
-					} else if (node.shadowRoot) {
-						shadowHosts.push(node.shadowRoot);
-					}
-				} while ((node = walker.nextNode()));
-
-				for (const shadowRoot of shadowHosts) {
-					processTree(shadowRoot);
-					observe(shadowRoot);
-				}
-			}
-
-			/*
-			 * Очередь изменений — одна обработка за кадр.
-			 */
-
-			const queue = new Set();
-			let scheduled = false;
-
-			function schedule(target) {
-				queue.add(target);
-
-				if (scheduled) return;
-
-				scheduled = true;
-
-				requestAnimationFrame(() => {
-					scheduled = false;
-
-					const items = [...queue];
-					queue.clear();
-
-					items.forEach((target) => {
-						if (target.isConnected) {
-							processTree(target);
-						}
-					});
-				});
-			}
-
-			const observed = new WeakSet();
-
-			const observer = new MutationObserver((mutations) => {
-				for (const mutation of mutations) {
-					if (mutation.type === "characterData") {
-						const node = mutation.target;
-
-						if (ownWrites.get(node) !== node.nodeValue) {
+		const observed = new WeakSet();
+		const observer = new MutationObserver((mutations) => {
+			for (const mutation of mutations) {
+				if (mutation.type === "characterData") {
+					const node = mutation.target;
+					if (ownWrites.get(node) !== node.nodeValue) schedule(node);
+				} else {
+					mutation.addedNodes.forEach((node) => {
+						if (
+							node.nodeType === Node.ELEMENT_NODE ||
+							(node.nodeType === Node.TEXT_NODE && node.nodeValue.trim())
+						) {
 							schedule(node);
 						}
-					} else {
-						mutation.addedNodes.forEach((node) => {
-							if (
-								node.nodeType === Node.ELEMENT_NODE ||
-								(node.nodeType === Node.TEXT_NODE &&
-									node.nodeValue.trim())
-							) {
-								schedule(node);
-							}
-						});
-					}
+					});
 				}
+			}
+		});
+
+		function observe(target) {
+			if (observed.has(target)) return;
+			observed.add(target);
+			observer.observe(target, {
+				childList: true,
+				subtree: true,
+				characterData: true,
+			});
+		}
+
+		function registerSection(section) {
+			if (
+				!section.isConnected ||
+				observed.has(section) ||
+				section.parentElement?.closest(sectionSelector)
+			) return;
+
+			observe(section);
+			schedule(section);
+		}
+
+		function start() {
+			document.querySelectorAll(sectionSelector).forEach((section) => {
+				if (section.parentElement?.closest(sectionSelector)) return;
+				processTree(section);
+				observe(section);
 			});
 
-			function observe(target) {
-				if (observed.has(target)) return;
-
-				observed.add(target);
-
-				observer.observe(target, {
-					childList: true,
-					subtree: true,
-					characterData: true,
-				});
-			}
-
-			function registerSection(section) {
-				if (
-					!section.isConnected ||
-					observed.has(section) ||
-					section.parentElement?.closest(sectionSelector)
-				) {
-					return;
-				}
-
-				observe(section);
-				schedule(section);
-			}
-
-			function start() {
-				document
-					.querySelectorAll(sectionSelector)
-					.forEach((section) => {
-						if (section.parentElement?.closest(sectionSelector)) {
-							return;
-						}
-
-						processTree(section);
-						observe(section);
+			// Следим за появлением секций. Изменения текста слушаем только внутри них.
+			new MutationObserver((mutations) => {
+				for (const mutation of mutations) {
+					if (mutation.target.closest?.(sectionSelector)) continue;
+					mutation.addedNodes.forEach((node) => {
+						if (node.nodeType !== Node.ELEMENT_NODE) return;
+						if (node.matches(sectionSelector)) registerSection(node);
+						else node.querySelectorAll(sectionSelector).forEach(registerSection);
 					});
+				}
+			}).observe(document.body, { childList: true, subtree: true });
+		}
 
-				/*
-				 * Отслеживаем новые секции Sunmar.
-				 */
-
-				new MutationObserver((mutations) => {
-					for (const mutation of mutations) {
-						if (mutation.target.closest?.(sectionSelector)) {
-							continue;
-						}
-
-						mutation.addedNodes.forEach((node) => {
-							if (node.nodeType !== Node.ELEMENT_NODE) {
-								return;
-							}
-
-							if (node.matches(sectionSelector)) {
-								registerSection(node);
-							} else {
-								node.querySelectorAll(sectionSelector).forEach(
-									registerSection,
-								);
-							}
-						});
-					}
-				}).observe(document.body, {
-					childList: true,
-					subtree: true,
-				});
-			}
-
-			if (document.readyState === "complete") {
-				setTimeout(start, 500);
-			} else {
-				window.addEventListener("load", () => setTimeout(start, 500), {
-					once: true,
-				});
-			}
-		})();
+		if (document.readyState === "complete") setTimeout(start, 500);
+		else window.addEventListener("load", () => setTimeout(start, 500));
 	})();
+})();
 </script>

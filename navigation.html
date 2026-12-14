@@ -1,0 +1,258 @@
+<style>
+	section.sunmar.js-anchor {
+		--anchor-nav-top: 0px;
+		--anchor-nav-padding: 16px;
+		--anchor-nav-fixed-padding: 10px;
+		padding-block: var(--anchor-nav-padding);
+	}
+
+	section.sunmar.js-anchor.anchor-nav--fixed {
+		padding-block: var(--anchor-nav-fixed-padding);
+	}
+
+	:where(.sunmar) .anchor-nav__links {
+		background-color: #f5f5f8;
+		border-radius: 40px;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 8px;
+		display: flex;
+		box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+	}
+
+	section.sunmar.anchor-nav--fixed {
+		z-index: 1000;
+		background-color: #fff;
+		width: 100%;
+		position: fixed;
+		top: var(--anchor-nav-top);
+		left: 0;
+	}
+
+	.anchor-nav__placeholder {
+		width: 100%;
+		height: 0;
+	}
+
+	.sunmar-button.anchor-nav__link {
+		border: 1px solid transparent;
+		border-radius: 100px;
+		flex: 1 0 auto;
+		min-width: 120px;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .anchor-nav__links {
+			background-color: transparent;
+			border-radius: 0;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: 24px;
+			mask-image: linear-gradient(to right,
+				transparent, #000 var(--fade-start, 0px),
+				#000 calc(100% - var(--fade-end, 0px)), transparent);
+			box-shadow: none;
+		}
+
+		.sunmar-button.anchor-nav__link {
+			flex: 0 0 auto;
+			min-width: 0;
+			white-space: nowrap;
+			scroll-snap-align: start;
+		}
+
+		a.sunmar-button.anchor-nav__link:not([aria-current="location"]),
+		a.sunmar-button.anchor-nav__link:not([aria-current="location"]):hover {
+			background-color: #fff;
+		}
+	}
+</style>
+<section class="sunmar anchor-nav js-anchor">
+	<div>
+		<nav class="anchor-nav__links" aria-label="Разделы страницы">
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-1"
+			>
+				Климат
+			</a>
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-2"
+			>
+				Районы
+			</a>
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-3"
+			>
+				Места
+			</a>
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-4"
+			>
+				Магазины
+			</a>
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-5"
+			>
+				Активный отдых
+			</a>
+			<a
+				class="sunmar-button sunmar-button--compact sunmar-button--neutral anchor-nav__link"
+				href="#anchor-6"
+			>
+				Отели
+			</a>
+		</nav>
+	</div>
+</section>
+<script>
+	(async () => {
+		await window.sunmarHostReactAppReady();
+
+		const anchors = document.querySelector(".sunmar.js-anchor");
+		const container = anchors?.firstElementChild;
+		if (!container || anchors.hasAttribute("data-anchor-nav-initialized")) return;
+		anchors.setAttribute("data-anchor-nav-initialized", "");
+
+		const placeholder = document.createElement("div");
+		placeholder.className = "anchor-nav__placeholder";
+		placeholder.hidden = true;
+		anchors.before(placeholder);
+		const listeners = new AbortController();
+		const { signal } = listeners;
+
+		const header = document.querySelector(".header-mobile-container");
+		const menuLinks = anchors.querySelector(".anchor-nav__links");
+		const links = Array.from(menuLinks.querySelectorAll(".anchor-nav__link"));
+
+		function updateEdges() {
+			const { scrollLeft, scrollWidth, clientWidth } = menuLinks;
+			menuLinks.style.setProperty("--fade-start", scrollLeft > 1 ? "32px" : "0px");
+			menuLinks.style.setProperty("--fade-end",
+				scrollWidth - clientWidth - scrollLeft > 1 ? "32px" : "0px");
+		}
+
+		function updateCurrent() {
+			const bottom = anchors.getBoundingClientRect().bottom + 1;
+			const current = links.find((link) => {
+				const section = document.getElementById(link.hash.slice(1));
+				const rect = section?.getBoundingClientRect();
+				return rect && rect.top <= bottom && rect.bottom > bottom;
+			});
+			const previous = menuLinks.querySelector('[aria-current="location"]');
+			if (previous === (current ?? null)) return;
+			previous?.removeAttribute("aria-current");
+			if (!current) return;
+
+			current.setAttribute("aria-current", "location");
+			if (menuLinks.scrollWidth > menuLinks.clientWidth) {
+				const item = current.getBoundingClientRect();
+				const row = menuLinks.getBoundingClientRect();
+				if (item.left < row.left + 24 || item.right > row.right - 24) {
+					menuLinks.scrollLeft += item.left - row.left - (row.width - item.width) / 2;
+				}
+			}
+		}
+
+		function paddingDifference(style) {
+			return 2 * (
+				parseFloat(style.getPropertyValue("--anchor-nav-padding")) -
+				parseFloat(style.getPropertyValue("--anchor-nav-fixed-padding"))
+			);
+		}
+
+		function onScroll() {
+			if (!anchors.isConnected) {
+				observer.disconnect();
+				listeners.abort();
+				placeholder.remove();
+				return;
+			}
+			const isFixed = anchors.classList.contains("anchor-nav--fixed");
+			const inFlow = isFixed ? placeholder : anchors;
+			const shouldFix =
+				inFlow.getBoundingClientRect().top <= headerHeight &&
+				!document.querySelector(".el-affix--fixed .controls");
+
+			if (shouldFix !== isFixed) {
+				if (shouldFix) placeholder.style.height = `${anchors.offsetHeight}px`;
+				placeholder.hidden = !shouldFix;
+				anchors.classList.toggle("anchor-nav--fixed", shouldFix);
+				container.classList.toggle("layout-container-limit", shouldFix);
+				container.classList.toggle("center", shouldFix);
+			}
+			updateCurrent();
+		}
+
+		let headerHeight = 0;
+		function onResize() {
+			headerHeight = header?.getBoundingClientRect().height || 0;
+			anchors.style.setProperty("--anchor-nav-top", `${headerHeight}px`);
+			if (anchors.classList.contains("anchor-nav--fixed")) {
+				const style = getComputedStyle(anchors);
+				placeholder.style.height = `${anchors.offsetHeight + paddingDifference(style)}px`;
+			}
+			updateEdges();
+			onScroll();
+		}
+
+		const observer = new ResizeObserver(onResize);
+		if (header) observer.observe(header);
+		observer.observe(menuLinks);
+		menuLinks.addEventListener("scroll", updateEdges, { passive: true, signal });
+		window.addEventListener("scroll", onScroll, { passive: true, signal });
+		window.addEventListener("resize", onResize, { signal });
+		onResize();
+
+		document.addEventListener("click", (event) => {
+			if (
+				!anchors.isConnected ||
+				event.defaultPrevented ||
+				event.button !== 0 ||
+				event.metaKey ||
+				event.ctrlKey ||
+				event.shiftKey ||
+				event.altKey
+			) return;
+
+			const link = event.target.closest?.('a[href^="#"]:not([download])');
+			if (!link || (link.target && link.target !== "_self")) return;
+			const hash = link.getAttribute("href").slice(1);
+			if (!hash) return;
+
+			let id = hash;
+			try {
+				id = decodeURIComponent(hash);
+			} catch {
+				// A literal percent sign may be part of the ID.
+			}
+			const target = document.getElementById(id);
+			if (!target) return;
+
+			event.preventDefault();
+
+			const menu = anchors.getBoundingClientRect();
+			const targetTop = target.getBoundingClientRect().top;
+			const isFixed = anchors.classList.contains("anchor-nav--fixed");
+			const menuTop = (isFixed ? placeholder : anchors).getBoundingClientRect().top;
+			const style = getComputedStyle(anchors);
+			const fixedTop = parseFloat(style.getPropertyValue("--anchor-nav-top"));
+			const fixedHeight = isFixed ? menu.height : menu.height - paddingDifference(style);
+			const offset = targetTop > menuTop ? fixedHeight + fixedTop : 0;
+
+			if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+				target.tabIndex = -1;
+			}
+			target.focus?.({ preventScroll: true });
+			window.scrollTo({
+				top: targetTop + window.scrollY - offset,
+				behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+			});
+		}, { signal });
+	})();
+</script>

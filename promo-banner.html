@@ -1,0 +1,115 @@
+<style>
+	:where(.sunmar) .terms {
+		grid-gap: 24px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		display: grid;
+	}
+
+	:where(.sunmar) .terms__block {
+		background-color: var(--sunmar-card-bg);
+		border-radius: 20px;
+		flex-direction: column;
+		align-items: center;
+		padding: 16px 24px;
+		display: flex;
+	}
+
+	:where(.sunmar) .terms__block--promo {
+		grid-column: 1 / -1;
+		background: linear-gradient(115deg, #0e2855, #061a3e);
+		color: #fff;
+		text-align: center;
+		padding-block: 32px;
+	}
+
+	:where(.sunmar) .terms__code {
+		display: inline-block;
+		background: linear-gradient(245deg, #d8242a, #e7317d);
+		color: #fff;
+		border-radius: 12px;
+		padding: 4px 16px;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .terms__block--conditions {
+			grid-column: span 3;
+		}
+	}
+
+	:where(.sunmar) .terms__block--note {
+		grid-column: span 3;
+	}
+
+	:where(.sunmar) .terms__img {
+		color: #d8242a;
+		margin-bottom: 16px;
+	}
+
+	:where(.sunmar) .terms ul.terms__list {
+		list-style: none;
+		align-items: center;
+		gap: 24px;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: 16px;
+		padding: 0;
+		font-size: 16px;
+		line-height: 24px;
+		display: flex;
+	}
+
+	@media screen and (max-width: 1024px) {
+		:where(.sunmar) .terms ul.terms__list {
+			flex-direction: column;
+			gap: 8px;
+		}
+	}
+
+	:where(.sunmar) .terms .title-5,
+	:where(.sunmar) .terms .text {
+		text-align: center;
+	}
+</style>
+<section class="sunmar">
+		<div>
+			<h2 class="title-1 mb-16">Условия акции · пример</h2>
+			<div class="terms">
+				<div class="terms__block terms__block--promo">
+					<h3 class="title-2 mb-8">
+						Промокод <span class="terms__code">ДЕМО</span>
+					</h3>
+					<h4 class="title-5">Пример расчёта скидки</h4>
+					<ul class="terms__list">
+						<li>от 150 000 ₽ скидка <strong>5 000 ₽</strong></li>
+						<li>от 300 000 ₽ скидка <strong> 10 000 ₽</strong></li>
+						<li>от 450 000 ₽ скидка <strong>15 000 ₽</strong></li>
+					</ul>
+				</div>
+				<div class="terms__block terms__block--conditions">
+					<svg class="terms__img" aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/>
+					</svg>
+					<h3 class="title-5">Даты акции</h3>
+					<p class="text">С 1 по 15 мая</p>
+				</div>
+				<div class="terms__block terms__block--conditions">
+					<svg class="terms__img" aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+					</svg>
+					<h3 class="title-5">Даты начала отдыха</h3>
+					<p class="text">С июня по август</p>
+				</div>
+				<div class="terms__block terms__block--conditions">
+					<svg class="terms__img" aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+					</svg>
+					<h3 class="title-5">Направления</h3>
+					<p class="text">Турция и Египет</p>
+				</div>
+				<div class="terms__block terms__block--note">
+					<p class="title-5">Промокод «ДЕМО» не действует при бронировании.</p>
+				</div>
+			</div>
+			<p class="text mt-24">Даты, направления и суммы скидок приведены для примера.</p>
+		</div>
+</section>

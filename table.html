@@ -1,273 +1,175 @@
 <style>
-	section.sunmar {
-		padding: 0 !important;
-		margin: 0 !important;
-	}
-
-	.turkey-hotels-container {
-		/* Изменен шрифт */
-		font-family: "Museo_Sans", "Museo_Sans_Cyrill", sans-serif;
-		margin: 20px auto;
-		color: #000000; /* Чисто черный цвет для всего контейнера */
-		line-height: 1.6;
+    :where(.sunmar) .turkey-hotels__content {
 		width: 100%;
-		max-width: 1370px;
-		box-sizing: border-box;
+		margin: 20px 0;
 	}
 
-	/* Заголовок - ЧЕРНЫЙ */
-	.turkey-hotels-title {
+	:where(.sunmar) .turkey-hotels__content,
+	:where(.sunmar) .turkey-hotels__content h2,
+	:where(.sunmar) .turkey-hotels__content h3,
+	:where(.sunmar) .turkey-hotels__content p,
+	:where(.sunmar) .turkey-hotels__content td,
+	:where(.sunmar) .turkey-hotels__content th,
+	:where(.sunmar) .turkey-hotels__content strong {
 		color: #000000;
-		text-align: center;
-		margin-bottom: 25px;
-		font-size: 24px;
-		font-weight: bold;
-	}
-
-	/* Подзаголовок - ЧЕРНЫЙ */
-	.turkey-hotels-subtitle {
-		color: #000000;
-		margin: 30px 0 20px 0;
 		text-align: left;
-		font-size: 18px;
 	}
 
-	.turkey-hotels-text {
-		margin-bottom: 15px;
-		text-align: justify;
-		color: #000000; /* Принудительно черный */
+	:where(.sunmar) .turkey-hotels__content {
+		container-type: inline-size;
 	}
 
-	/* Контейнер таблицы */
-	.turkey-hotels-table-container {
+	:where(.sunmar) .turkey-hotels__hint {
+		display: none;
+	}
+
+	@container (width < 902px) {
+		:where(.sunmar) .turkey-hotels__hint {
+			display: block;
+			margin-bottom: 8px;
+			color: #535353;
+			font-size: 14px;
+			line-height: 20px;
+		}
+	}
+
+	:where(.sunmar) .turkey-hotels__scroll {
 		position: relative;
 		margin-bottom: 20px;
-		border: 1px solid #b91c1c; /* Красная рамка */
+		border: 1px solid #ddd;
 		border-radius: 8px;
-		overflow: hidden;
-		background-color: #fff;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		background: #fff;
 	}
 
-	.turkey-hotels-table {
+	:where(.sunmar) .turkey-hotels__scroll::-webkit-scrollbar {
+		height: 8px;
+	}
+	:where(.sunmar) .turkey-hotels__scroll::-webkit-scrollbar-track {
+		background: #f1f1f1;
+		border-radius: 8px;
+	}
+	:where(.sunmar) .turkey-hotels__scroll::-webkit-scrollbar-thumb {
+		background: #ccc;
+		border-radius: 8px;
+	}
+
+	:where(.sunmar) .turkey-hotels__table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.95em;
+		font-size: 16px;
+		min-width: 900px;
+		table-layout: auto;
 	}
 
-	.turkey-hotels-th,
-	.turkey-hotels-td {
-		padding: 12px 15px;
+	:where(.sunmar) .turkey-hotels__heading,
+	:where(.sunmar) .turkey-hotels__cell {
+		padding: 12px 14px;
 		text-align: left;
-		border: 1px solid #fecaca; /* Светло-красные границы ячеек */
+		border: 1px solid #ddd;
 		vertical-align: top;
-		color: #000000; /* Текст в ячейках черный */
+		line-height: 1.5;
 	}
 
-	/* Стили заголовков таблицы - КРАСНЫЕ */
-	.turkey-hotels-th {
-		background-color: #fef2f2; /* Очень светло-красный фон */
-		color: #b91c1c; /* Красный текст заголовков */
-		font-weight: bold;
+	:where(.sunmar) .turkey-hotels__heading {
+		background-color: #fef2f2;
+		font-weight: 700;
 		position: sticky;
 		top: 0;
-		border-bottom: 2px solid #b91c1c;
+		z-index: 10;
 	}
 
-	/* Стили ячеек */
-	.turkey-hotels-td {
-		background-color: #ffffff;
-		color: #000000; /* Черный текст вместо серого */
-	}
-
-	/* Первая колонка (Критерий) - КРАСНЫЙ */
-	.turkey-hotels-td:first-child {
-		font-weight: bold;
+	:where(.sunmar) .turkey-hotels__content .turkey-hotels__heading,
+	:where(.sunmar) .turkey-hotels__content .turkey-hotels__cell:first-child {
 		color: #b91c1c;
+	}
+
+	:where(.sunmar) .turkey-hotels__cell:first-child {
 		background-color: #fffafa;
 	}
 
-	/* Адаптивность */
-	@media (max-width: 768px) {
-		.turkey-hotels-table-container {
-			overflow-x: auto;
+	:where(.sunmar) .turkey-hotels__cell {
+		background-color: #ffffff;
+	}
+
+	:where(.sunmar) .turkey-hotels__note {
+		font-size: 14px;
+		margin-top: 10px;
+		line-height: 1.4;
+		color: #000000;
+		opacity: 1;
+		text-align: left;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .turkey-hotels__content {
+			margin: 10px 0;
 		}
-		.turkey-hotels-th,
-		.turkey-hotels-td {
-			min-width: 150px;
+		:where(.sunmar) .turkey-hotels__heading,
+		:where(.sunmar) .turkey-hotels__cell {
+			font-size: 14px;
+			padding: 10px;
 		}
 	}
 </style>
-<section class="sunmar">
-	<article>
-		<div class="wrapper">
-			<div class="turkey-hotels-container">
-				<!-- Заголовок -->
-				<h2 class="title-2 mb-8 text-center" style="color: #000000">
-					Хургада или Шарм-эль-Шейх? Выбираем курорт
-				</h2>
+<section class="sunmar turkey-hotels">
+		<div>
+			<div class="turkey-hotels__content">
+				<h2 class="title-1 mb-16">Хургада или Шарм-эль-Шейх? Выбираем курорт</h2>
+				<p class="text mb-8">Оба курорта отличные, но разные. Вот главные отличия:</p>
 
-				<p class="text mb-16">
-					<span style="font-size: 16px; color: #000000"
-						>Оба курорта отличные, но разные. Вот главные
-						отличия:</span
-					>
-				</p>
-
-				<div class="turkey-hotels-table-container">
-					<table class="turkey-hotels-table" id="turkeyHotelsTable">
+				<p class="turkey-hotels__hint">↔ Прокрутите таблицу по горизонтали</p>
+				<div class="turkey-hotels__scroll" tabindex="0" role="region" aria-label="Таблица отелей">
+					<table class="turkey-hotels__table" id="turkeyHotelsTable">
 						<thead>
 							<tr>
-								<th class="turkey-hotels-th" style="width: 20%">
-									<span style="font-size: 16px"
-										>Критерий</span
-									>
-								</th>
-								<th class="turkey-hotels-th" style="width: 40%">
-									<span style="font-size: 16px">Хургада</span>
-								</th>
-								<th class="turkey-hotels-th" style="width: 40%">
-									<span style="font-size: 16px"
-										>Шарм-эль-Шейх</span
-									>
-								</th>
+								<th class="turkey-hotels__heading" scope="col">Критерий</th>
+								<th class="turkey-hotels__heading" scope="col">Хургада</th>
+								<th class="turkey-hotels__heading" scope="col">Шарм-эль-Шейх</th>
 							</tr>
 						</thead>
 						<tbody>
-							<!-- Строка 1: Тип отдыха -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Тип отдыха</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Семейный, бюджетный, много
-										аквапарков</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Премиальный, спокойный, дайвинг</span
-									>
-								</td>
+								<td class="turkey-hotels__cell">Тип отдыха</td>
+								<td class="turkey-hotels__cell">Семейный, бюджетный, много аквапарков</td>
+								<td class="turkey-hotels__cell">Премиальный, спокойный, дайвинг</td>
 							</tr>
-
-							<!-- Строка 2: Пляж -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px">Пляж</span>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>В основном песчаный, местами
-										кораллы</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Коралловые рифы прямо с берега, песка
-										меньше</span
-									>
-								</td>
+								<td class="turkey-hotels__cell">Пляж</td>
+								<td class="turkey-hotels__cell">В основном песчаный, местами кораллы</td>
+								<td class="turkey-hotels__cell">Коралловые рифы прямо с берега, песка меньше</td>
 							</tr>
-
-							<!-- Строка 3: Подводный мир -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Подводный мир</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Хороший (кораллы + рыбки)</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Очень богатый, один из лучших в
-										мире</span
-									>
-								</td>
+								<td class="turkey-hotels__cell">Подводный мир</td>
+								<td class="turkey-hotels__cell">Хороший (кораллы + рыбки)</td>
+								<td class="turkey-hotels__cell">Очень богатый, один из лучших в мире</td>
 							</tr>
-
-							<!-- Строка 4: Цены -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px">Цены</span>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px">Ниже</span>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px">Выше</span>
-								</td>
+								<td class="turkey-hotels__cell">Цены</td>
+								<td class="turkey-hotels__cell">Ниже</td>
+								<td class="turkey-hotels__cell">Выше</td>
 							</tr>
-
-							<!-- Строка 5: Ночная жизнь -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Ночная жизнь</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Есть бары, клубы, дискотеки</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Спокойная, больше рестораны и
-										променады</span
-									>
-								</td>
+								<td class="turkey-hotels__cell">Ночная жизнь</td>
+								<td class="turkey-hotels__cell">Есть бары, клубы, дискотеки</td>
+								<td class="turkey-hotels__cell">Спокойная, больше рестораны и променады</td>
 							</tr>
-
-							<!-- Строка 6: Расстояние от аэропорта -->
 							<tr>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>Расстояние от аэропорта</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>10–30 минут (основные отели
-										рядом)</span
-									>
-								</td>
-								<td class="turkey-hotels-td">
-									<span style="font-size: 16px"
-										>20–40 минут до Наама-Бей, дальше до
-										дальних бухт</span
-									>
-								</td>
+								<td class="turkey-hotels__cell">Расстояние от аэропорта</td>
+								<td class="turkey-hotels__cell">10–30 минут (основные отели рядом)</td>
+								<td class="turkey-hotels__cell">20–40 минут до Наама-Бей, дальше до дальних бухт</td>
 							</tr>
 						</tbody>
 					</table>
 				</div>
-				<p><br /></p>
-				<p class="text" style="color: #000000">
-					<span style="font-size: 16px">Другие курорты:</span>
-				</p>
-				<ul class="text" style="color: #000000">
-					<li style="margin-left: 30px">
-						<span style="font-size: 16px"
-							>Таба — очень тихо, мало туристов, красивые горы и
-							заливы. Подойдет для уединенного отдыха.</span
-						>
-					</li>
-					<li style="margin-left: 30px">
-						<span style="font-size: 16px"
-							>Марса-Алам — рай для дайверов и любителей черепах,
-							дюгоней и диких пляжей. Отели дорогие, но
-							впечатления мощные.</span
-						>
-					</li>
+				<p class="turkey-hotels__note">Другие курорты:</p>
+				<ul class="text">
+					<li>Таба — очень тихо, мало туристов, красивые горы и заливы. Подойдет для уединенного отдыха.</li>
+					<li>Марса-Алам — рай для дайверов и любителей черепах, дюгоней и диких пляжей. Отели дорогие, но впечатления мощные.</li>
 				</ul>
 			</div>
 		</div>
-	</article>
 </section>

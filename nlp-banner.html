@@ -1,0 +1,121 @@
+<style>
+    :where(.sunmar) .hotel-banner {
+        box-sizing: border-box;
+        color: #fff;
+        font-family: "Museo Sans Cyrl", sans-serif;
+        background: #10102d url(https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-background.webp) center / cover no-repeat;
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1fr);
+        gap: 16px;
+        min-height: 520px;
+        padding: 16px;
+    }
+
+    :where(.sunmar) .hotel-banner__content {
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        background: rgba(16, 16, 45, 0.4);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 60px;
+    }
+
+    :where(.sunmar) .hotel-banner__title {
+        margin: 0 0 12px;
+        font-size: 48px;
+        font-weight: 300;
+        line-height: 64px;
+    }
+
+    :where(.sunmar) .hotel-banner__subtitle {
+        margin: 0 0 12px;
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: 0;
+    }
+
+    :where(.sunmar) .hotel-banner__image {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    :where(.sunmar) .hotel-banner__image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right;
+    }
+
+    @media screen and (max-width: 1280px) {
+        :where(.sunmar) .hotel-banner__content {
+            padding: 24px 32px;
+        }
+
+        :where(.sunmar) .hotel-banner__title {
+            font-size: 32px;
+            line-height: 44px;
+        }
+
+        :where(.sunmar) .hotel-banner__subtitle {
+            font-size: 16px;
+            line-height: 24px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        :where(.sunmar) .hotel-banner {
+            background-position: right;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto 326px;
+            gap: 12px;
+            min-height: 0;
+            padding: 12px;
+        }
+
+        :where(.sunmar) .hotel-banner__content {
+            box-sizing: border-box;
+            min-height: 326px;
+            padding: 28px 32px;
+        }
+
+        :where(.sunmar) .hotel-banner__title {
+            line-height: 42px;
+        }
+
+        :where(.sunmar) .hotel-banner__subtitle {
+            letter-spacing: 0;
+        }
+    }
+
+    @media screen and (max-width: 375px) {
+        :where(.sunmar) .hotel-banner__content {
+            padding-inline: 20px;
+        }
+    }
+</style>
+
+<section class="sunmar">
+    <div class="hotel-banner">
+        <div class="hotel-banner__content">
+            <h1 class="hotel-banner__title">
+                Топ 10 отелей для отдыха на Шри-Ланке по рейтингам за два года
+            </h1>
+            <p class="hotel-banner__subtitle">Отправьтесь в край северного сияния</p>
+            <a href="#anchor-6" class="sunmar-button hotel-banner__button">Выбрать тур</a>
+        </div>
+        <div class="hotel-banner__image">
+            <img
+                    src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
+                    alt="Отель с бассейном на тропическом побережье"
+            />
+        </div>
+    </div>
+</section>

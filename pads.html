@@ -1,0 +1,75 @@
+<style>
+	section.sunmar--benefits {
+		background-color: #fff;
+	}
+
+	:where(.sunmar) .pad {
+		grid-gap: 24px;
+		grid-template-columns: repeat(6, 1fr);
+		grid-auto-rows: minmax(88px, auto);
+		display: grid;
+	}
+
+	:where(.sunmar) .pad--4 .pad__block {
+		grid-column: span 3;
+	}
+
+	:where(.sunmar) .pad--5 .pad__block:nth-child(-n + 2) {
+		grid-column: span 3;
+	}
+
+	:where(.sunmar) .pad--5 .pad__block:nth-last-child(-n + 3) {
+		grid-column: span 2;
+	}
+
+	:where(.sunmar) .pad--6 .pad__block {
+		grid-column: span 2;
+	}
+
+	@media screen and (max-width: 768px) {
+		:where(.sunmar) .pad--4 .pad__block,
+		:where(.sunmar) .pad--5 .pad__block:nth-child(-n + 2),
+		:where(.sunmar) .pad--5 .pad__block:nth-last-child(-n + 3),
+		:where(.sunmar) .pad--6 .pad__block {
+			grid-column: auto;
+		}
+
+		:where(.sunmar) .pad {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	:where(.sunmar) .pad__block {
+		background-color: var(--sunmar-card-bg);
+		border-radius: 16px;
+		justify-content: center;
+		align-items: center;
+		padding-left: 32px;
+		padding-right: 32px;
+		display: flex;
+	}
+</style>
+<section class="sunmar sunmar--benefits">
+		<div>
+			<h2 class="title-1 mb-16">Преимущества</h2>
+			<div class="pad pad--5">
+				<div class="pad__block">
+					<p class="text">
+						Местные сладости: пахлава, рахат-лукум, пишмание
+					</p>
+				</div>
+				<div class="pad__block">
+					<p class="text">Турецкий чай</p>
+				</div>
+				<div class="pad__block">
+					<p class="text">Изделия из кожи</p>
+				</div>
+				<div class="pad__block">
+					<p class="text">Антиквариат</p>
+				</div>
+				<div class="pad__block">
+					<p class="text">Ювелирные украшения</p>
+				</div>
+			</div>
+		</div>
+</section>

@@ -1,30 +1,30 @@
 <style>
-	.card {
+	:where(.sunmar) .card {
 		grid-gap: 24px;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		display: grid;
 	}
 
 	@media screen and (max-width: 1024px) {
-		.card {
-			grid-template-columns: repeat(2, 1fr);
+		:where(.sunmar) .card {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
 	@media screen and (max-width: 515px) {
-		.card {
+		:where(.sunmar) .card {
 			grid-template-columns: auto;
 		}
 	}
 
-	.card__item {
+	:where(.sunmar) .card__item {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
 	}
 
-	.card__info {
-		background-color: #f5f5f8;
+	:where(.sunmar) .card__info {
+		background-color: var(--sunmar-card-bg);
 		border-radius: 0 0 20px 20px;
 		padding: 16px 24px;
 		flex: 1;
@@ -32,11 +32,11 @@
 		flex-direction: column;
 	}
 
-	.card__info .text {
+	:where(.sunmar) .card__info .text {
 		flex: 1;
 	}
 
-	.card__img {
+	:where(.sunmar) .card__img {
 		object-fit: cover;
 		object-position: center;
 		border-radius: 20px 20px 0 0;
@@ -46,24 +46,24 @@
 	}
 
 	@media screen and (max-width: 1024px) {
-		.card__img {
+		:where(.sunmar) .card__img {
 			min-height: 240px;
 		}
 	}
 </style>
 <section class="sunmar">
-	<article>
-		<div class="wrapper">
-			<h2 class="title-2 mb-16 text-center">Активные развлечения</h2>
+		<div>
+			<h2 class="title-1 mb-16">Активные развлечения</h2>
+			<p class="text mb-8"></p>
 			<div class="card">
 				<div class="card__item">
 					<img
 						class="card__img"
-						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 						alt=""
 					/>
 					<div class="card__info">
-						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<h3 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h3>
 						<p class="text">
 							Настоящий магнит для туристов. Здесь есть все: отели
 							«все включено», ночные развлечения
@@ -71,14 +71,15 @@
 						<a href="" class="sunmar-button mt-16"> Цены </a>
 					</div>
 				</div>
+
 				<div class="card__item">
 					<img
 						class="card__img"
-						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 						alt=""
 					/>
 					<div class="card__info">
-						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<h3 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h3>
 						<p class="text">
 							Настоящий магнит для туристов. Здесь есть все: отели
 							«все включено», ночные развлечения
@@ -86,14 +87,31 @@
 						<a href="" class="sunmar-button mt-16"> Цены </a>
 					</div>
 				</div>
+
 				<div class="card__item">
 					<img
 						class="card__img"
-						src="//b2ccdn.sunmar.ru/content/landing-pages/cosmos/img_2.webp"
+						src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 						alt=""
 					/>
 					<div class="card__info">
-						<h4 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h4>
+						<h3 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h3>
+						<p class="text">
+							Настоящий магнит для туристов. Здесь есть все: отели
+							«все включено», ночные развлечения
+						</p>
+						<a href="" class="sunmar-button mt-16"> Цены </a>
+					</div>
+				</div>
+
+				<div class="card__item">
+					<img
+						class="card__img"
+						src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
+						alt=""
+					/>
+					<div class="card__info">
+						<h3 class="title-5 mb-8">SEVEN SEAS HOTEL LIFE 5*</h3>
 						<p class="text">
 							Настоящий магнит для туристов. Здесь есть все: отели
 							«все включено», ночные развлечения
@@ -103,5 +121,4 @@
 				</div>
 			</div>
 		</div>
-	</article>
 </section>

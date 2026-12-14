@@ -1,20 +1,20 @@
 <style>
-	.slider__slide.swiper-slide {
-		background-color: #fff;
+	:where(.sunmar) .slider__slide.swiper-slide {
+		background-color: var(--sunmar-card-bg);
 		border-radius: 20px;
 		flex-direction: column;
 		height: auto;
 		display: flex;
 	}
 
-	.slider__info {
-		background-color: #f5f5f8;
+	:where(.sunmar) .slider__info {
+		background-color: var(--sunmar-card-bg);
 		border-radius: 0 0 20px 20px;
 		flex: 1;
 		padding: 16px 24px;
 	}
 
-	.slider__img {
+	:where(.sunmar) .slider__img {
 		object-fit: cover;
 		object-position: center;
 		border-radius: 20px 20px 0 0;
@@ -22,65 +22,26 @@
 		display: flex;
 	}
 
-	.slider__title {
+	:where(.sunmar) .slider__title {
 		margin-bottom: 8px;
-		font-size: 20px;
-		font-weight: 600;
-		line-height: 28px;
 	}
 
-	.slider__prev {
-		left: 20px;
-	}
-
-	.slider__next {
-		right: 20px;
-	}
-
-	.slider__prev,
-	.slider__next {
-		z-index: 1;
-		cursor: pointer;
-		-webkit-user-select: none;
-		-ms-user-select: none;
-		user-select: none;
-		background-color: #fff;
-		border-radius: 8px;
-		justify-content: center;
-		align-items: center;
-		width: 48px;
-		height: 48px;
-		display: flex;
-		position: absolute;
-		top: 50%;
-		box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-	}
-
-	@media screen and (max-width: 768px) {
-		.slider__prev,
-		.slider__next {
-			display: none;
-		}
-	}
 </style>
 <section class="sunmar">
-	<article>
-		<div class="wrapper">
-			<h2 class="title-2 mb-16 text-center">
-				Что посмотреть в Стамбуле?
-			</h2>
-			<div class="swiper slider js-slider-stambul">
+		<h2 class="title-1 mb-16">Что посмотреть в Стамбуле?</h2>
+		<div class="slider__frame">
+			<div class="swiper slider js-sunmar-slider">
 				<div class="swiper-wrapper">
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_1.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
+							<h3 class="slider__title title-5">
 								Софийский собор (Айя-София)
-							</h4>
+							</h3>
 							<p class="text">
 								Главная святыня христианства, переоборудованная
 								в мечеть после захвата Константинополя. Здесь
@@ -89,32 +50,30 @@
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_2.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Голубая мечеть
-							</h4>
+							<h3 class="slider__title title-5">Голубая мечеть</h3>
 							<p class="text">
 								Главная действующая мечеть Стамбула. Внутри
 								мечети находится 260 окон.
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_3.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Дворец Топкапы
-							</h4>
+							<h3 class="slider__title title-5">Дворец Топкапы</h3>
 							<p class="text">
 								Комплекс из 4 дворов — главная резиденция
 								правителей. Здесь можно увидеть древнюю
@@ -123,31 +82,29 @@
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_4.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Долмабахче
-							</h4>
+							<h3 class="slider__title title-5">Долмабахче</h3>
 							<p class="text">
 								Дворец в стиле барокко, напоминающий Эрмитаж.
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_5.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Галатская башня
-							</h4>
+							<h3 class="slider__title title-5">Галатская башня</h3>
 							<p class="text">
 								Символ города. Все желающие могут подняться и
 								насладиться потрясающим видом на Босфор и
@@ -155,16 +112,15 @@
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_6.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Мечеть Сулеймание
-							</h4>
+							<h3 class="slider__title title-5">Мечеть Сулеймание</h3>
 							<p class="text">
 								Мечеть, во дворе которой захоронен султан
 								Сулейман Великолепный, его жена Хюррем и их дочь
@@ -172,16 +128,15 @@
 							</p>
 						</div>
 					</div>
+
 					<div class="swiper-slide slider__slide">
 						<img
 							class="slider__img"
-							src="/site/coral.ru/assets/slide_7.webp"
+							src="https://b2ccdn.sunmar.ru/content/landing-pages/new-kv-coral/assets/banner-hotel.webp"
 							alt=""
 						/>
 						<div class="slider__info">
-							<h4 class="slider__title text-center">
-								Небоскреб Сапфир
-							</h4>
+							<h3 class="slider__title title-5">Небоскреб Сапфир</h3>
 							<p class="text">
 								Самое высокое здание города, на 50 этаже
 								которого расположена обзорная площадка — с неё
@@ -194,8 +149,9 @@
 					class="slider__pagination swiper-pagination js-pagination-stambul"
 				></div>
 			</div>
-			<div class="slider__next js-next-stambul">
+			<button type="button" class="slider__next js-next-stambul" aria-label="Следующий слайд">
 				<svg
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="16"
 					height="16"
@@ -209,9 +165,10 @@
 						fill="#535353"
 					/>
 				</svg>
-			</div>
-			<div class="slider__prev js-prev-stambul">
+			</button>
+			<button type="button" class="slider__prev js-prev-stambul" aria-label="Предыдущий слайд">
 				<svg
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="16"
 					height="16"
@@ -225,55 +182,31 @@
 						fill="#535353"
 					/>
 				</svg>
-			</div>
+			</button>
 		</div>
-	</article>
 </section>
 <script>
-	async function hostReactAppReady(
-		selector = "#__next > div",
-		timeout = 500,
-	) {
-		return new Promise((resolve) => {
-			const waiter = () => {
-				const host_el = document.querySelector(selector);
-				if (host_el?.getBoundingClientRect().height) {
-					resolve();
-				} else {
-					setTimeout(waiter, timeout);
-				}
-			};
-			waiter();
-		});
-	}
+	(async () => {
+		await window.sunmarHostReactAppReady();
 
-	hostReactAppReady().then(() => {
-		const sliderStambul = new Swiper(".js-slider-stambul", {
+		window.initSunmarSliders(".js-sunmar-slider", {
 			breakpoints: {
 				1280: {
-					slidesPerView: 3,
-					spaceBetween: 32,
+					slidesPerView: 4,
+					spaceBetween: 24,
 				},
 				1024: {
 					slidesPerView: 3,
-					spaceBetween: 32,
+					spaceBetween: 24,
 				},
 				768: {
 					slidesPerView: 2,
-					spaceBetween: 32,
+					spaceBetween: 24,
 				},
 			},
 			slidesPerView: 1,
-			spaceBetween: 32,
+			spaceBetween: 24,
 			loop: true,
-			pagination: {
-				el: ".js-pagination-stambul",
-				clickable: true,
-			},
-			navigation: {
-				nextEl: ".js-next-stambul",
-				prevEl: ".js-prev-stambul",
-			},
 		});
-	});
+	})();
 </script>
